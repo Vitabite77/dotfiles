@@ -3,4 +3,4 @@ Description=Sync dotfiles to GitHub
 
 [Service]
 Type=oneshot
-ExecStart=/home/vita_bite/dotfiles/sync-dotfiles.sh
+ExecStart=/home/vitabite/dotfiles/sync-dotfiles.sh
