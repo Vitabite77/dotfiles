@@ -4,8 +4,8 @@
     "height": 35,
     "spacing": 4,
 
-    "modules-left": ["hyprland/workspaces", "hyprland/window"],
-    "modules-center": ["custom/net_speed", "clock", "hyprland/language"],
+    "modules-left": ["custom/winboot", "custom/freebsdboot", "hyprland/workspaces", "hyprland/window"],
+    "modules-center": ["custom/audio-switch", "custom/net_speed", "clock", "hyprland/language", "custom/bluetooth"],
     
     "modules-right": ["custom/theme-switcher","pulseaudio", "custom/cpu_combined", "custom/gpu_combined", "memory", "tray"],
 
@@ -15,7 +15,9 @@
     },
 
     "hyprland/window": {
-        "format": "{}"
+        "format": "{}",
+        "tooltip": false,
+	"max-length": 40
     },
 
     "clock": {
@@ -41,11 +43,13 @@
     },
 
     "memory": {
-        "format": "MEMORY: {}%"
+        "format": "MEMORY: {}%",
+        "tooltip": false
     },
 
     "pulseaudio": {
-      "format": "🔊 {volume}%"
+      "format": "󰕾 {volume}%",
+      "tooltip": false
     },
 
     "tray": {
@@ -54,29 +58,57 @@
     },
 
     "custom/net_speed": {
-      "exec": "~/.config/waybar_scripts/net-speed.sh",
+      "exec": "/home/vitabite/.config/waybar_scripts/net-speed.sh",
       "interval": 1,
-      "format": "{}"
+      "format": "{}",
+      "tooltip": false
     },
 
     "custom/bluetooth": {
         "format": "Bluetooth: {}",
-        "exec": "~/.config/waybar_scripts/bluetooth.sh",
+        "exec": "/home/vitabite/.config/waybar_scripts/bluetooth.sh",
         "interval": 5,
-        "on-click": "blueman-manager"
+        "on-click": "blueman-manager",
+        "tooltip": false
     },
 
     "hyprland/language": {
-    "format": "󰌌 {}",
-    "format-en": "US",
-    "format-ru": "RU"
+        "format": "󰌌 {}",
+        "format-en": "US",
+        "format-ru": "RU"
     },
 
     "custom/theme-switcher": {
-    "format": "  {}",
-    "exec": "cat ~/.config/waybar/current-theme",
-    "on-click": "~/.config/waybar/theme-menu.sh",
-    "interval": "once",
-    "signal": 8
-}
+        "format": "{}",
+        "exec": "cat ~/.config/waybar/current-theme",
+        "on-click": "/home/vitabite/.config/waybar/theme-menu.sh",
+        "interval": "once",
+        "signal": 8,
+        "tooltip": false,
+        "max-length": 10
+    },
+
+    "custom/audio-switch": {
+        "exec": "wpctl status | awk '/^Audio/,/^Video/' | awk '/Sinks:/,/Sources:/' | grep '\\*' | sed 's/.*[^0-9]\\([0-9]\\+\\)\\. //' | sed 's/ \\[vol:.*$//'",
+        "on-click": "~/.config/hypr/scripts/audio-switch.sh",
+        "interval": 2,
+        "format": "󰋋  {}",
+        "tooltip": false,
+        "max-length": 15
+    },
+
+    "custom/winboot": {
+    "format": "󰍲",
+    "tooltip": false,
+    "on-click": "/home/vitabite/.config/waybar_scripts/boot-windows.sh",
+    "tooltip-format": "Загрузиться в Windows"
+    },
+
+    "custom/freebsdboot": {
+    "format": "",
+    "tooltip": false,
+    "on-click": "/home/vitabite/.config/waybar_scripts/boot-FreeBSD.sh",
+    "tooltip-format": "Загрузиться в FreeBSD"
+    }
+
 }

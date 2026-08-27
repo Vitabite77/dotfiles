@@ -1,0 +1,131 @@
+/* ================================================
+   ROFI — базовый шаблон для кастомизации
+   Путь: ~/.config/rofi/theme.rasi
+   Запуск: rofi -show drun -theme ~/.config/rofi/theme.rasi
+   ================================================ */
+
+
+/* ── Глобальные переменные ─────────────────────
+   Объявляются в блоке * и используются через @имя
+   Меняй только здесь — всё остальное подтянется */
+* {
+    /* Шрифт */
+    font:               "JetBrainsMono Nerd Font 13";
+
+    /* Цветовая палитра — задаёшь один раз, используешь везде */
+    bg:                 rgba(79, 91, 58, 100%);    /* основной фон окна */
+    bg-alt:             rgba(122, 143, 58, 30%);    /* фон строки поиска */
+    bg-selected:        rgba(122, 143, 58, 50%);    /* фон выбранного элемента */
+    border-col:         #4F5B3A;                  /* цвет рамок */
+    fg:                 #cccccc;                  /* основной цвет текста */
+    fg-selected:        #9DB85A;                  /* цвет текста выбранного элемента */
+    fg-dim:             rgba(200, 200, 200, 50%); /* цвет плейсхолдера */
+
+    /* Сброс для всех элементов */
+    background-color:   transparent;
+    text-color:         @fg;
+}
+
+
+/* ── Окно ──────────────────────────────────────
+   Само всплывающее окно */
+window {
+    background-color:   @bg;
+    border:             1px solid;
+    border-color:       @border-col;
+    border-radius:      12px;                     /* скругление окна */
+    padding:            12px;                     /* внутренний отступ */
+    width:              480px;                    /* ширина окна */
+    /* location:        center;                   */ /* позиция: center / north / south и т.д. */
+    /* anchor:          center;                   */
+}
+
+
+/* ── Главный контейнер ─────────────────────────
+   Содержит inputbar и listview */
+mainbox {
+    background-color:   transparent;
+    children:           [inputbar, listview];     /* порядок блоков */
+    spacing:            8px;                      /* отступ между строкой поиска и списком */
+}
+
+
+/* ── Строка поиска ─────────────────────────────
+   Содержит prompt (метку) и entry (поле ввода) */
+inputbar {
+    background-color:   @bg-alt;
+    border:             1px solid;
+    border-color:       @border-col;
+    border-radius:      8px;
+    padding:            8px 12px;
+    children:           [prompt, entry];          /* можно убрать prompt если не нужна метка */
+    spacing:            8px;
+}
+
+/* Метка слева в строке поиска (например "drun:") */
+prompt {
+    background-color:   transparent;
+    text-color:         @fg-selected;
+    /* padding:         0 4px 0 0;               */
+}
+
+/* Поле ввода текста */
+entry {
+    background-color:   transparent;
+    text-color:         @fg;
+    placeholder:        "Поиск...";              /* текст-подсказка */
+    placeholder-color:  @fg-dim;
+}
+
+
+/* ── Список результатов ────────────────────────ьш */
+listview {
+    background-color:   transparent;
+    lines:              8;                        /* сколько строк показывать */
+    columns:            1;                        /* сколько колонок (1 = обычный список) */
+    spacing:            2px;                      /* отступ между элементами */
+    scrollbar:          false;                    /* показывать ли скроллбар */
+}
+
+
+/* ── Отдельный элемент списка ──────────────────
+   Каждая строка результата */
+element {
+    background-color:   transparent;
+    border-radius:      8px;
+    padding:            6px 12px;
+}
+
+/* Выбранный элемент */
+element selected {
+    background-color:   @bg-selected;
+    text-color:         @fg-selected;
+}
+
+/* Иконка приложения */
+element-icon {
+    background-color:   transparent;
+    size:               20px;                     /* размер иконки */
+    margin:             0 10px 0 0;               /* отступ справа от иконки */
+}
+
+/* Текст элемента */
+element-text {
+    background-color:   transparent;
+    text-color:         inherit;                  /* наследует от element / element selected */
+    vertical-align:     0.5;                      /* вертикальное выравнивание текста */
+}
+
+
+/* ── Скроллбар (если scrollbar: true) ─────────
+element-scroll {
+    background-color:   @bg-alt;
+    border-radius:      4px;
+}
+
+scrollbar {
+    background-color:   @border-col;
+    border-radius:      4px;
+    width:              4px;
+}
+*/

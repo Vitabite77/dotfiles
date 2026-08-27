@@ -1,0 +1,3 @@
+col.active_border = rgba(ff5a00ff)
+col.inactive_border = rgba(000000ff)
+color = rgba(000000ff)

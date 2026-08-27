@@ -7,7 +7,7 @@ ALACRITTY_CONF="$HOME/.config/alacritty/alacritty.toml"
 CURRENT="$HOME/.config/waybar/current-theme"
 
 # Список папок которые реально существуют
-chosen=$(ls -d "$THEMES_DIR"/*/  | xargs -n1 basename | rofi -dmenu -p " Тема" -i)
+chosen=$(ls -d "$THEMES_DIR"/*/  | xargs -n1 basename | rofi -dmenu -p " Тема" -i -theme "$HOME/.config/rofi/theme.rasi")
 
 [ -z "$chosen" ] && exit
 
@@ -27,6 +27,17 @@ if [ -f "$THEME/hyprlock.conf" ]; then
     cp "$THEME/hyprlock.conf" "$HOME/.config/hypr/hyprlock.conf"
 fi
 
+# Wofi
+if [ -f "$THEME/wofi.css" ]; then
+    cp "$THEME/wofi.css" "$HOME/.config/wofi/style.css"
+fi
+
+# Rofi
+if [ -f "$THEME/theme.rasi" ]; then
+    cp "$THEME/theme.rasi" "$HOME/.config/rofi/theme.rasi"
+fi
+
+
 # Hyprland — меняем только строки с цветами
 if [ -f "$THEME/hyprland.conf.patch" ]; then
     ACTIVE=$(grep "col.active_border" "$THEME/hyprland.conf.patch" | sed 's/.*= //')
@@ -40,13 +51,29 @@ if [ -f "$THEME/hyprland.conf.patch" ]; then
     hyprctl reload
 fi
 
+# Цвет имени пользователя в fish
+if [ -f "$THEME/fish_color_user" ]; then
+    USER_COLOR=$(cat "$THEME/fish_color_user")
+    /usr/bin/fish -c "set -U fish_color_user $USER_COLOR" > /tmp/theme-debug.log 2>&1
+    echo "HOME=$HOME USER_COLOR=$USER_COLOR" >> /tmp/theme-debug.log
+fi
+
 # Обновляем надпись на баре
 echo "$chosen" > "$CURRENT"
-WALLPAPER="$HOME/Pictures/wallpapers/$chosen.jpg"
+
+# 1. Запрашиваем у системы путь к картинкам (выдаст /home/vitabite/Изображения)
+DIR_PICTURES=$(xdg-user-dir PICTURES)
+
+# 2. Чистим имя темы от скрытых символов на всякий случай
+CHOSEN_THEME=$(echo "$chosen" | tr -d '\r\n' | xargs)
+
+# 3. Собираем путь БЕЗ явного написания кириллицы в коде
+WALLPAPER="${DIR_PICTURES}/wallpapers/${CHOSEN_THEME}.jpg"
+
+# 4. Проверяем файл и запускаем смену обоев
 if [ -f "$WALLPAPER" ]; then
     awww img "$WALLPAPER" --transition-type fade --transition-duration 1
 fi
-
 pkill -SIGRTMIN+8 waybar
 
 

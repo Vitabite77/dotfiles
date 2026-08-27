@@ -1,0 +1,55 @@
+* {
+  font-family: JetBrainsMono Nerd Font;
+  font-size: 14px;
+  border: none;
+  outline: none;
+  margin: 0;
+  padding: 0;
+}
+
+window {
+  background-color: rgba(8, 0, 0, 0.8); /* почти чёрный с красным */
+  border: 1px solid #3a0a0a;
+  border-radius: 12px;
+}
+
+#outer-box {
+  padding: 12px;
+}
+
+#input {
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  background: rgba(25, 0, 0, 0.8);
+  border: 1px solid #5c0a0a;
+  border-radius: 8px;
+  color: #f0d6d6;
+  font-size: 14px;
+}
+
+#input:focus {
+  border-color: #a11a1a;
+  color: #ffffff;
+  background: rgba(40, 0, 0, 0.9);
+}
+
+.entry {
+  padding: 6px 12px;
+  margin: 2px 0;
+  border-radius: 8px;
+  color: #d8a3a3;
+  background: transparent;
+}
+
+#entry:selected {
+  background: rgba(70, 0, 0, 0.9);
+  color: #ffffff;
+}
+
+.entry image {
+  margin-right: 10px;
+}
+
+.entry label {
+  color: inherit;
+}
