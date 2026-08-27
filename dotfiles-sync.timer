@@ -3,7 +3,7 @@ Description=Sync dotfiles every 2 weeks
 
 [Timer]
 OnBootSec=5min
-OnUnitActiveSec=2w
+OnUnitActiveSec=1d
 
 [Install]
 WantedBy=timers.target
