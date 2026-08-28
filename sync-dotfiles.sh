@@ -23,5 +23,5 @@ git add .
 if ! git diff --cached --quiet; then
     git commit -m "auto: sync $(date '+%Y-%m-%d %H:%M')"
     git push origin main
+    cd --
 fi
-cd --
