@@ -1,27 +1,45 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-set -e
+set -Eeuo pipefail
 
-DOTFILES="/home/vitabite/dotfiles"
-CONFIG="/home/vitabite/.config"
+DOTFILES="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}"
+REMOTE=origin
+BRANCH=main
+MANAGED=(hypr waybar alacritty fastfetch waybar_scripts)
 
-# Синхронизация конфигураций
-rsync -a --delete "$CONFIG/hypr/" "$DOTFILES/hypr/"
-rsync -a --delete "$CONFIG/waybar/" "$DOTFILES/waybar/"
-rsync -a --delete "$CONFIG/alacritty/" "$DOTFILES/alacritty/"
-rsync -a --delete "$CONFIG/fastfetch/" "$DOTFILES/fastfetch/"
-rsync -a --delete "$CONFIG/waybar_scripts/" "$DOTFILES/waybar_scripts/"
+command -v rsync >/dev/null || { echo "rsync is required" >&2; exit 1; }
+command -v git >/dev/null || { echo "git is required" >&2; exit 1; }
 
-# Синхронизация waybar scripts
-# Путь поправим после проверки, где они реально находятся.
+if [[ ! -f "$CONFIG/hypr/hyprland.lua" ]]; then
+    echo "Missing active Hyprland Lua config: $CONFIG/hypr/hyprland.lua" >&2
+    exit 1
+fi
 
 cd "$DOTFILES"
 
-# Добавляем изменения
-git add .
+# Bring the current system config into the repository first. Keep repo-only
+# files intact; the old main hyprland.conf is removed explicitly below.
+for directory in "${MANAGED[@]}"; do
+    if [[ -d "$CONFIG/$directory" ]]; then
+        mkdir -p "$DOTFILES/$directory"
+        rsync -a "$CONFIG/$directory/" "$DOTFILES/$directory/"
+    fi
+done
+rm -f "$DOTFILES/hypr/hyprland.conf"
 
-# Создаём коммит только если действительно что-то изменилось
+git add -A -- "${MANAGED[@]}" sync-dotfiles.sh
 if ! git diff --cached --quiet; then
     git commit -m "auto: sync $(date '+%Y-%m-%d %H:%M')"
-    git push origin main
 fi
+
+# Integrate GitHub changes, then apply the resulting repository state locally.
+git pull --rebase "$REMOTE" "$BRANCH"
+for directory in "${MANAGED[@]}"; do
+    if [[ -d "$DOTFILES/$directory" ]]; then
+        mkdir -p "$CONFIG/$directory"
+        rsync -a "$DOTFILES/$directory/" "$CONFIG/$directory/"
+    fi
+done
+
+git push "$REMOTE" "$BRANCH"
