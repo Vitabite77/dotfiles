@@ -4,10 +4,10 @@
     "height": 35,
     "spacing": 4,
 
-    "modules-left": ["custom/winboot", "custom/freebsdboot", "hyprland/workspaces", "hyprland/window"],
-    "modules-center": ["custom/audio-switch", "custom/net_speed", "clock", "hyprland/language", "custom/bluetooth"],
+    "modules-left": ["hyprland/workspaces", "custom/ai"],
+    "modules-center": ["custom/audio-switch", "clock", "custom/bluetooth"],
     
-    "modules-right": ["custom/theme-switcher","pulseaudio", "custom/cpu_combined", "custom/gpu_combined", "memory", "tray"],
+    "modules-right": ["custom/update_git", "custom/theme-switcher","pulseaudio", "custom/cpu_combined", "tray"],
 
     "hyprland/workspaces": {
         "format": "{id}",
@@ -72,6 +72,14 @@
         "tooltip": false
     },
 
+    "custom/update_git": {
+    	"format": "UGH",
+    	"exec": "echo UGH",
+    	"interval": 3600,
+    	"on-click": "/home/vitabite/PycharmProjects/PythonProject/update_git.sh",
+    	"tooltip": false
+    },
+
     "hyprland/language": {
         "format": "󰌌 {}",
         "format-en": "US",
@@ -109,6 +117,14 @@
     "tooltip": false,
     "on-click": "/home/vitabite/.config/waybar_scripts/boot-FreeBSD.sh",
     "tooltip-format": "Загрузиться в FreeBSD"
+    },
+
+    "custom/ai": {
+    "format": "󰚩 ChatGPT",
+    "tooltip": true,
+    "tooltip-format": "Open AI Agents",
+    "on-click": "~/.config/ai-agents/launcher.sh"
     }
+
 
 }

@@ -19,7 +19,7 @@ padding: 0 8px; margin: 4px 2px; background: transparent; color: #fabd2f;
 background: #504945; color: #b8bb26; border-radius: 6px; 
 }
 
-#clock, #network, #pulseaudio, #battery, #tray, #cpu, #memory, #custom-net_speed, #custom-bluetooth, #custom-cpu_combined, #custom-gpu_combined, #language, #custom-theme-switcher, #custom-audio-switch {
+#clock, #network, #pulseaudio, #battery, #tray, #cpu, #memory, #custom-net_speed, #custom-bluetooth, #custom-cpu_combined, #custom-gpu_combined, #language, #custom-theme-switcher, #custom-audio-switch, #custom-update_git, #custom-ai{
 padding: 0 10px; margin: 4px 6px; background: rgba(80,73,69,0.6); border-radius: 8px;
 }
 

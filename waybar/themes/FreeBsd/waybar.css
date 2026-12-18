@@ -25,7 +25,7 @@ window#waybar {
   border-radius: 6px;
 }
 
-#clock, #network, #pulseaudio, #battery, #tray, #cpu, #memory, #custom-net_speed, #custom-bluetooth, #custom-cpu_combined, #custom-gpu_combined, #language, #custom-theme-switcher, #custom-audio-switch {
+#clock, #network, #pulseaudio, #battery, #tray, #cpu, #memory, #custom-net_speed, #custom-bluetooth, #custom-cpu_combined, #custom-gpu_combined, #language, #custom-theme-switcher, #custom-audio-switch, #custom-update_git, #custom-ai {
   padding: 0 10px;
   margin: 4px 6px;
   background: rgba(255, 0, 0, 0.2);

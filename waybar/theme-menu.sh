@@ -1,7 +1,7 @@
 #!/bin/bash
 
 THEMES_DIR="$HOME/.config/waybar/themes"
-HYPR_CONF="$HOME/.config/hypr/hyprland.conf"
+HYPR_CONF="$HOME/.config/hypr/hyprland.lua"
 WAYBAR_CSS="$HOME/.config/waybar/style.css"
 ALACRITTY_CONF="$HOME/.config/alacritty/alacritty.toml"
 CURRENT="$HOME/.config/waybar/current-theme"
@@ -39,14 +39,15 @@ fi
 
 
 # Hyprland — меняем только строки с цветами
-if [ -f "$THEME/hyprland.conf.patch" ]; then
-    ACTIVE=$(grep "col.active_border" "$THEME/hyprland.conf.patch" | sed 's/.*= //')
-    INACTIVE=$(grep "col.inactive_border" "$THEME/hyprland.conf.patch" | sed 's/.*= //')
-    SHADOW=$(grep "^color" "$THEME/hyprland.conf.patch" | sed 's/.*= //')
+if [ -f "$THEME/hyprland.lua" ]; then
+    mapfile -t HYPR_COLORS < <(lua -e 'local t = dofile(arg[0]); local a = t.active_border; if type(a) == "table" then print("{ colors = { " .. string.format("%q", a.colors[1]) .. ", " .. string.format("%q", a.colors[2]) .. " }, angle = " .. a.angle .. " }") else print(string.format("%q", a)) end; print(string.format("%q", t.inactive_border)); print(string.format("%q", t.shadow_color))' "$THEME/hyprland.lua")
+    ACTIVE=${HYPR_COLORS[0]}
+    INACTIVE=${HYPR_COLORS[1]}
+    SHADOW=${HYPR_COLORS[2]}
 
-    sed -i "s|col.active_border = .*|col.active_border = $ACTIVE|g" "$HYPR_CONF"
-    sed -i "s|col.inactive_border = .*|col.inactive_border = $INACTIVE|g" "$HYPR_CONF"
-    sed -i "s|color = rgba(1a1a1a.*|color = $SHADOW|g" "$HYPR_CONF"
+    sed -i -E "s|^([[:space:]]*active_border[[:space:]]*=[[:space:]]*).*|\1$ACTIVE,|" "$HYPR_CONF"
+    sed -i -E "s|^([[:space:]]*inactive_border[[:space:]]*=[[:space:]]*).*|\1$INACTIVE,|" "$HYPR_CONF"
+    sed -i -E "s|^([[:space:]]*color[[:space:]]*=[[:space:]]*).*|\1$SHADOW,|" "$HYPR_CONF"
 
     hyprctl reload
 fi
