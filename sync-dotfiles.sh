@@ -6,7 +6,7 @@ DOTFILES="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}"
 REMOTE=origin
 BRANCH=main
-MANAGED=(hypr waybar alacritty fastfetch waybar_scripts)
+MANAGED=(hypr waybar alacritty fastfetch waybar_scripts ai-agents)
 
 command -v rsync >/dev/null || { echo "rsync is required" >&2; exit 1; }
 command -v git >/dev/null || { echo "git is required" >&2; exit 1; }
